@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baitul Jameeah — General Trading &amp; Contracting Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #101B3E;
+    --navy-2: #16234E;
+    --navy-3: #1D2C5E;
+    --red: #2F6FED;
+    --red-dim: #2456C4;
+    --steel: #5B6470;
+    --steel-light: #88919C;
+    --concrete: #ECEAE4;
+    --off-white: #F7F6F3;
+    --blue-line: #5C7BDB;
+    --grid-line: rgba(60,91,219,0.16);
+    --display: 'Oswald', sans-serif;
+    --body: 'Barlow', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family: var(--body);
+    background: var(--off-white);
+    color: var(--navy);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  img, svg{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+  :focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color:var(--red);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{ content:''; width:26px; height:2px; background:var(--red); display:block; }
+
+  h1,h2,h3,h4{ font-family:var(--display); text-transform:uppercase; font-weight:600; letter-spacing:0.01em; line-height:1.12; }
+
+  .wrap{ max-width:1240px; margin:0 auto; padding:0 32px; }
+  section{ position:relative; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--display); font-weight:500; text-transform:uppercase; letter-spacing:0.06em;
+    font-size:0.86rem; padding:15px 28px; border-radius:2px; transition:all .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--red); color:#fff; }
+  .btn-primary:hover{ background:var(--red-dim); transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(47,111,237,0.55); }
+  .btn-ghost{ background:transparent; color:var(--off-white); border:1.5px solid rgba(247,246,243,0.35); }
+  .btn-ghost:hover{ border-color:#fff; background:rgba(255,255,255,0.06); }
+  .btn-arrow{ transition:transform .25s ease; }
+  .btn:hover .btn-arrow{ transform:translateX(4px); }
+
+  /* corner bracket decoration - signature element */
+  .brackets{ position:relative; }
+  .brackets::before, .brackets::after{
+    content:''; position:absolute; width:14px; height:14px;
+    border-color:var(--blue-line); opacity:0.55; transition:all .3s ease;
+  }
+  .brackets::before{ top:-1px; left:-1px; border-top:2px solid; border-left:2px solid; }
+  .brackets::after{ bottom:-1px; right:-1px; border-bottom:2px solid; border-right:2px solid; }
+  .brackets:hover::before, .brackets:hover::after{ width:22px; height:22px; border-color:var(--red); opacity:1; }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    padding:22px 0; transition:all .35s ease;
+    background:linear-gradient(to bottom, rgba(16,27,62,0.85), rgba(16,27,62,0));
+  }
+  header.scrolled{ padding:12px 0; background:rgba(12,20,45,0.94); backdrop-filter:blur(10px); box-shadow:0 4px 30px rgba(0,0,0,0.25); }
+  nav{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ display:flex; align-items:center; }
+  .logo-lockup{ height:46px; width:auto; background:#fff; padding:6px 14px; border-radius:3px; }
+
+  .nav-links{ display:flex; gap:38px; align-items:center; }
+  .nav-links a{
+    font-family:var(--display); font-size:0.82rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase;
+    color:rgba(247,246,243,0.82); position:relative; padding:6px 0; transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--red); transition:width .25s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{ color:#fff; }
+  .nav-links a:hover::after, .nav-links a.active::after{ width:100%; }
+
+  .nav-right{ display:flex; align-items:center; gap:26px; }
+  .nav-cta{ display:inline-flex; }
+  .burger{ display:none; width:26px; height:20px; flex-direction:column; justify-content:space-between; }
+  .burger span{ display:block; height:2px; background:#fff; border-radius:2px; transition:all .3s ease; }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    background:var(--navy); position:relative; overflow:hidden; padding-top:110px; padding-bottom:60px;
+  }
+  .hero-grid{
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 64px);
+    mask-image: radial-gradient(ellipse 90% 70% at 60% 40%, black 40%, transparent 85%);
+    animation: gridDrift 40s linear infinite;
+  }
+  @keyframes gridDrift{ 0%{ background-position:0 0,0 0; } 100%{ background-position:64px 64px, -64px 64px; } }
+
+  .hero-glow{ position:absolute; width:70vw; height:70vw; max-width:900px; max-height:900px; right:-18vw; top:-10vw;
+    background:radial-gradient(circle, rgba(47,111,237,0.20) 0%, rgba(47,111,237,0) 65%); pointer-events:none; }
+
+  .hero-inner{ position:relative; z-index:3; display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center; }
+
+  .hero-copy h1{ color:#fff; font-size:clamp(2.6rem, 5.4vw, 4.6rem); margin-bottom:22px; }
+  .hero-copy h1 em{ font-style:normal; color:var(--red); }
+  .hero-copy p{ color:rgba(247,246,243,0.72); font-size:1.05rem; max-width:520px; margin-bottom:34px; }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:46px; }
+
+  .hero-coords{ font-family:var(--mono); font-size:0.72rem; color:var(--steel-light); letter-spacing:0.05em; display:flex; gap:26px; flex-wrap:wrap; }
+  .hero-coords b{ color:var(--blue-line); font-weight:500; }
+
+  /* --- motion-reel stand-in for hero video --- */
+  .reel-panel{
+    position:relative; border:1px solid rgba(255,255,255,0.12); border-radius:2px;
+    background:linear-gradient(160deg, var(--navy-2), var(--navy));
+    aspect-ratio:4/3.1; overflow:hidden;
+  }
+  .reel-tabs{ position:absolute; top:0; left:0; right:0; z-index:5; display:flex; }
+  .reel-tab{
+    flex:1; padding:12px 14px; font-family:var(--mono); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:rgba(247,246,243,0.55); background:rgba(16,27,62,0.55); border-bottom:2px solid transparent; transition:all .25s ease;
+    display:flex; align-items:center; gap:8px; backdrop-filter:blur(4px);
+  }
+  .reel-tab .dot{ width:6px; height:6px; border-radius:50%; background:currentColor; opacity:0.5; }
+  .reel-tab.is-active{ color:#fff; border-bottom-color:var(--red); background:rgba(16,27,62,0.75); }
+  .reel-tab.is-active .dot{ opacity:1; background:var(--red); animation:pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.6); } }
+
+  .reel-scene{ position:absolute; inset:0; opacity:0; transition:opacity .5s ease; }
+  .reel-scene.is-active{ opacity:1; }
+  .reel-scene svg{ width:100%; height:100%; }
+  .reel-scene video{ width:100%; height:100%; object-fit:cover; filter:grayscale(25%) contrast(1.08) brightness(0.85); }
+  .reel-scene::after{ content:''; position:absolute; inset:0; background:linear-gradient(200deg, rgba(16,27,62,0.15) 0%, rgba(16,27,62,0.65) 100%); pointer-events:none; }
+  .reel-scene .scene-grid{ position:absolute; inset:0; background-image:
+      repeating-linear-gradient(0deg, rgba(60,91,219,0.18) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(60,91,219,0.18) 0 1px, transparent 1px 40px);
+    mix-blend-mode:screen; pointer-events:none; }
+
+  .reel-caption{ position:absolute; left:16px; bottom:14px; z-index:5; font-family:var(--mono); font-size:0.66rem; color:rgba(247,246,243,0.55); letter-spacing:0.08em; }
+
+  /* crane scene animation */
+  .crane-jib{ transform-origin: 220px 90px; animation: craneSwing 9s ease-in-out infinite; }
+  @keyframes craneSwing{ 0%,100%{ transform:rotate(0deg);} 50%{ transform:rotate(-6deg);} }
+  .crane-hook{ animation: hookBob 4s ease-in-out infinite; transform-origin:center; }
+  @keyframes hookBob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(10px);} }
+  .rising-bar{ transform-origin:bottom; animation: riseUp 5s ease-in-out infinite; }
+  @keyframes riseUp{ 0%,100%{ transform:scaleY(0.72);} 50%{ transform:scaleY(1);} }
+  .beacon{ animation: blink 1.6s steps(1) infinite; }
+  @keyframes blink{ 0%,49%{ opacity:1;} 50%,100%{ opacity:0.15;} }
+
+  /* blueprint scene animation */
+  .compass-arm{ transform-origin:210px 140px; animation: compassRotate 14s linear infinite; }
+  @keyframes compassRotate{ from{ transform:rotate(0deg);} to{ transform:rotate(360deg);} }
+  .draw-line{ stroke-dasharray:400; stroke-dashoffset:400; animation: drawIn 3.4s ease forwards infinite; }
+  @keyframes drawIn{ 0%{ stroke-dashoffset:400;} 60%{ stroke-dashoffset:0;} 100%{ stroke-dashoffset:0;} }
+  .measure-tick{ animation: tickFade 3s ease-in-out infinite; }
+  @keyframes tickFade{ 0%,100%{ opacity:0.3;} 50%{ opacity:1;} }
+
+  .scroll-cue{ position:absolute; left:50%; bottom:26px; transform:translateX(-50%); z-index:3; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .scroll-cue span{ font-family:var(--mono); font-size:0.62rem; letter-spacing:0.2em; color:var(--steel-light); text-transform:uppercase; }
+  .scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--red), transparent); animation:scrollDown 1.8s ease-in-out infinite; }
+  @keyframes scrollDown{ 0%{ transform:scaleY(0.3); transform-origin:top;} 50%{ transform:scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{ transform:scaleY(0.3); transform-origin:bottom;} }
+
+  /* ticker */
+  .ticker-wrap{ position:relative; z-index:3; border-top:1px solid rgba(255,255,255,0.1); margin-top:44px; overflow:hidden; }
+  .ticker{ display:flex; gap:56px; padding:16px 0; white-space:nowrap; animation:tickerScroll 28s linear infinite; width:max-content; }
+  .ticker span{ font-family:var(--mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--steel-light); display:flex; align-items:center; gap:14px; }
+  .ticker span::before{ content:'▪'; color:var(--red); }
+  @keyframes tickerScroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  /* ===== STATS ===== */
+  .stats{ background:var(--navy-2); padding:52px 0; }
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); }
+  .stat{ text-align:center; padding:0 20px; border-left:1px solid rgba(255,255,255,0.1); }
+  .stat:first-child{ border-left:none; }
+  .stat b{ display:block; font-family:var(--display); font-size:clamp(2rem,3.4vw,2.8rem); color:#fff; font-weight:600; }
+  .stat b .plus{ color:var(--red); }
+  .stat small{ font-family:var(--mono); font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--steel-light); }
+
+  /* ===== SECTION generic ===== */
+  .section{ padding:120px 0; }
+  .section-head{ max-width:640px; margin-bottom:64px; }
+  .section-head h2{ font-size:clamp(1.9rem,3.6vw,2.7rem); color:var(--navy); }
+  .section-head p{ color:var(--steel); margin-top:18px; font-size:1.02rem; max-width:560px; }
+
+  /* ===== ABOUT ===== */
+  .about{ background:var(--off-white); }
+  .about-inner{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center; }
+  .about-art{ position:relative; }
+  .about-art svg{ width:100%; height:auto; }
+  .about-media{ position:relative; overflow:hidden; aspect-ratio:4/4.6; border:1px solid rgba(16,27,62,0.14); }
+  .about-media img{ width:100%; height:100%; object-fit:cover; filter:grayscale(35%) contrast(1.06); }
+  .about-media .media-tag{ position:absolute; top:18px; left:18px; background:var(--navy); color:#fff; font-family:var(--mono); font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase; padding:8px 12px; z-index:2; }
+  .about-media .media-frame{ position:absolute; inset:0; border:1px solid rgba(247,246,243,0.25); margin:14px; pointer-events:none; z-index:2; }
+  .about-media::after{ content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,27,62,0.55) 0%, rgba(16,27,62,0) 40%); }
+  .about-copy p{ color:var(--steel); margin-bottom:18px; font-size:1.02rem; }
+  .about-list{ margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:16px 24px; }
+  .about-list li{ display:flex; gap:10px; align-items:flex-start; font-size:0.95rem; color:var(--navy); }
+  .about-list li svg{ width:18px; height:18px; flex-shrink:0; margin-top:2px; color:var(--red); }
+
+  /* ===== SERVICES ===== */
+  .services{ background:var(--concrete); }
+  .services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:rgba(16,27,62,0.1); }
+  .service-card{
+    background:var(--off-white); padding:40px 32px; position:relative; transition:background .3s ease;
+    border-top:3px solid transparent;
+  }
+  .service-card:hover{ background:#fff; border-top-color:var(--red); }
+  .service-num{ font-family:var(--mono); font-size:0.7rem; color:var(--steel-light); letter-spacing:0.1em; }
+  .service-icon{ width:44px; height:44px; margin:20px 0 22px; color:var(--navy); transition:color .3s ease; }
+  .service-card:hover .service-icon{ color:var(--red); }
+  .service-media{ position:relative; aspect-ratio:16/10; overflow:hidden; margin:-40px -32px 22px; }
+  .service-media img{ width:100%; height:100%; object-fit:cover; filter:grayscale(55%) contrast(1.08) brightness(0.92); transition:filter .35s ease, transform .5s ease; }
+  .service-card:hover .service-media img{ filter:grayscale(15%) contrast(1.1) brightness(0.98); transform:scale(1.04); }
+  .service-media::after{ content:''; position:absolute; inset:0; background:linear-gradient(0deg, var(--off-white) 0%, rgba(247,246,243,0) 55%), linear-gradient(160deg, rgba(16,27,62,0.35), rgba(47,111,237,0.14)); }
+  .service-card h3{ font-size:1.08rem; margin-bottom:12px; color:var(--navy); letter-spacing:0.01em; }
+  .service-card p{ color:var(--steel); font-size:0.92rem; margin-bottom:20px; }
+  .service-link{ font-family:var(--mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--navy); display:inline-flex; align-items:center; gap:8px; }
+  .service-link svg{ width:13px; height:13px; transition:transform .25s ease; }
+  .service-card:hover .service-link{ color:var(--red); }
+  .service-card:hover .service-link svg{ transform:translateX(4px); }
+
+  /* ===== PROCESS ===== */
+  .process{ background:var(--navy); color:#fff; clip-path: polygon(0 40px, 100% 0, 100% calc(100% - 40px), 0 100%); margin:-40px 0; padding:150px 0; }
+  .process-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+  .process-grid::before{ content:''; position:absolute; top:22px; left:6%; right:6%; height:1px; background:repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0 8px, transparent 8px 16px); }
+  .process-step{ padding:0 24px; position:relative; }
+  .process-step .pnum{ width:44px; height:44px; border:1.5px solid var(--red); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:0.85rem; color:var(--red); background:var(--navy); position:relative; z-index:2; margin-bottom:22px; }
+  .process-step h4{ font-size:1rem; margin-bottom:10px; color:#fff; }
+  .process-step p{ color:rgba(247,246,243,0.62); font-size:0.9rem; }
+
+  /* ===== PROJECTS ===== */
+  .projects{ background:var(--off-white); padding-top:150px; }
+  .projects-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .project-plate{ position:relative; aspect-ratio:1/1.05; overflow:hidden; border-radius:2px; background:var(--navy-2); }
+  .project-plate svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .project-plate img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(45%) contrast(1.1) brightness(0.85); transition:filter .4s ease, transform .5s ease; }
+  .project-plate:hover img{ filter:grayscale(10%) contrast(1.1) brightness(0.95); transform:scale(1.05); }
+  .project-overlay{ position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,27,62,0.92) 0%, rgba(16,27,62,0.15) 55%, transparent 100%); display:flex; flex-direction:column; justify-content:flex-end; padding:24px; transition:all .3s ease; }
+  .project-plate:hover .project-overlay{ background:linear-gradient(0deg, rgba(47,111,237,0.88) 0%, rgba(16,27,62,0.35) 60%, transparent 100%); }
+  .project-overlay small{ font-family:var(--mono); font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue-line); }
+  .project-plate:hover .project-overlay small{ color:#fff; }
+  .project-overlay h4{ color:#fff; font-size:1.15rem; margin-top:6px; }
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner{ background:var(--red); padding:70px 0; }
+  .cta-banner-inner{ display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap; }
+  .cta-banner h3{ color:#fff; font-size:clamp(1.5rem,2.6vw,2.1rem); max-width:560px; }
+  .cta-banner .btn-ghost{ border-color:rgba(255,255,255,0.55); color:#fff; }
+  .cta-banner .btn-ghost:hover{ background:rgba(255,255,255,0.14); border-color:#fff; }
+
+  /* ===== CONTACT ===== */
+  .contact{ background:var(--navy); color:#fff; position:relative; overflow:hidden; }
+  .contact-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:70px; position:relative; z-index:2; }
+  .contact .section-head p{ color:rgba(247,246,243,0.6); }
+  .contact .section-head h2{ color:#fff; }
+
+  .field{ margin-bottom:20px; }
+  .field label{ display:block; font-family:var(--mono); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel-light); margin-bottom:8px; }
+  .field input, .field select, .field textarea{
+    width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.16); color:#fff;
+    padding:13px 14px; font-family:var(--body); font-size:0.95rem; border-radius:2px; transition:border-color .2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--red); outline:none; background:rgba(255,255,255,0.07); }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .form-note{ font-family:var(--mono); font-size:0.72rem; color:var(--steel-light); margin-top:16px; min-height:18px; }
+  .form-note.ok{ color:#7FD6A0; }
+
+  .info-cards{ display:flex; flex-direction:column; gap:2px; }
+  .info-card{ background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); padding:24px 26px; display:flex; gap:18px; align-items:flex-start; }
+  .info-card svg{ width:22px; height:22px; color:var(--red); flex-shrink:0; margin-top:2px; }
+  .info-card small{ font-family:var(--mono); font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue-line); display:block; margin-bottom:6px; }
+  .info-card div p{ color:rgba(247,246,243,0.85); font-size:0.94rem; }
+
+  /* ===== FOOTER ===== */
+  footer{ background:#0A1230; color:rgba(247,246,243,0.7); padding:70px 0 26px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 0.8fr 0.8fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.08); }
+  .footer-logo{ display:flex; align-items:center; margin-bottom:18px; }
+  .footer-logo .logo-lockup{ height:50px; width:auto; background:#fff; padding:8px 16px; border-radius:3px; }
+  .footer-brand p{ font-size:0.9rem; max-width:280px; margin-bottom:20px; }
+  .footer-social{ display:flex; gap:10px; }
+  .footer-social a{ width:36px; height:36px; border:1px solid rgba(255,255,255,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all .2s ease; }
+  .footer-social a:hover{ border-color:var(--red); background:var(--red); }
+  .footer-social svg{ width:15px; height:15px; }
+  .footer-col h5{ font-family:var(--mono); font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--steel-light); margin-bottom:18px; }
+  .footer-col ul li{ margin-bottom:11px; }
+  .footer-col ul li a{ font-size:0.9rem; transition:color .2s ease; }
+  .footer-col ul li a:hover{ color:var(--red); }
+  .footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:24px; font-size:0.8rem; flex-wrap:wrap; gap:10px; }
+  .footer-bottom a{ font-family:var(--mono); font-size:0.72rem; color:var(--steel-light); }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:1000px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .reel-panel{ order:-1; }
+    .about-inner, .contact-grid{ grid-template-columns:1fr; gap:48px; }
+    .services-grid{ grid-template-columns:repeat(2,1fr); }
+    .process-grid{ grid-template-columns:repeat(2,1fr); row-gap:40px; }
+    .process-grid::before{ display:none; }
+    .projects-grid{ grid-template-columns:repeat(2,1fr); }
+    .footer-grid{ grid-template-columns:1fr 1fr; row-gap:36px; }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); row-gap:30px; }
+    .stat:nth-child(3){ border-left:none; }
+  }
+  @media (max-width:720px){
+    .nav-links, .nav-cta{ display:none; }
+    .burger{ display:flex; }
+    .field-row{ grid-template-columns:1fr; }
+    .services-grid, .projects-grid{ grid-template-columns:1fr; }
+    .section{ padding:80px 0; }
+    .process{ padding:90px 0; }
+    .cta-banner-inner{ justify-content:center; text-align:center; }
+    .about-list{ grid-template-columns:1fr; }
+  }
+
+  /* mobile menu */
+  .mobile-menu{ position:fixed; inset:0; background:var(--navy); z-index:300; display:flex; flex-direction:column; padding:100px 32px 40px; transform:translateX(100%); transition:transform .35s ease; }
+  .mobile-menu.open{ transform:translateX(0); }
+  .mobile-menu a{ font-family:var(--display); font-size:1.6rem; text-transform:uppercase; color:#fff; padding:16px 0; border-bottom:1px solid rgba(255,255,255,0.1); }
+  .mobile-close{ position:absolute; top:26px; right:32px; width:30px; height:30px; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#home" class="logo">
+        <img class="logo-lockup" src="baitul_logo.png" alt="Baitul Jameeah — General Trading &amp; Contracting Co.">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#contact" class="btn btn-primary nav-cta">Get a Quote</a>
+        <button class="burger" id="burgerBtn" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4L20 20M20 4L4 20"/></svg>
+  </button>
+  <a href="#home">Home</a>
+  <a href="#about">About Us</a>
+  <a href="#projects">Projects</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact Us</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Kuwait · General Trading &amp; Contracting</p>
+      <h1>We Build <em>Kuwait's</em> Skyline, Ground Up</h1>
+      <p>Baitul Jameeah delivers engineering consultancy, contracting and trade under one roof — from design through equipment, materials, manpower and delivery.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">Explore Services <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">Talk to Our Team</a>
+      </div>
+      <div class="hero-coords">
+        <span>LAT <b>29.2977° N</b></span>
+        <span>LNG <b>48.0289° E</b></span>
+        <span>SITE <b>EGAILA, KW</b></span>
+      </div>
+    </div>
+
+    <div class="reel-panel brackets">
+      <div class="reel-tabs">
+        <button class="reel-tab is-active" data-scene="construction"><span class="dot"></span>Reel 01 — Construction</button>
+        <button class="reel-tab" data-scene="engineering"><span class="dot"></span>Reel 02 — Engineering</button>
+      </div>
+
+      <div class="reel-scene is-active" data-scene="construction">
+        <video autoplay muted loop playsinline poster="https://images.pexels.com/videos/5513062/pexels-photo-5513062.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+          <source src="https://videos.pexels.com/video-files/5513062/5513062-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="scene-grid"></div>
+      </div>
+
+      <div class="reel-scene" data-scene="engineering">
+        <video autoplay muted loop playsinline poster="https://images.pexels.com/videos/8471104/pexels-photo-8471104.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+          <source src="https://videos.pexels.com/video-files/8471104/8471104-hd_1920_1080_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="scene-grid"></div>
+      </div>
+
+      <span class="reel-caption">LIVE FOOTAGE // BJ SITE ARCHIVE</span>
+    </div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>Engineering Consulting</span><span>Construction Services</span><span>Equipment Rental &amp; Maintenance</span><span>Material Supply &amp; Trading</span><span>Manpower Recruitment</span><span>Real Estate &amp; Vehicle Rental</span>
+      <span>Engineering Consulting</span><span>Construction Services</span><span>Equipment Rental &amp; Maintenance</span><span>Material Supply &amp; Trading</span><span>Manpower Recruitment</span><span>Real Estate &amp; Vehicle Rental</span>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b data-count="15">0</b><small>Years in the field</small></div>
+    <div class="stat"><b data-count="240">0<span class="plus">+</span></b><small>Projects delivered</small></div>
+    <div class="stat"><b data-count="600">0<span class="plus">+</span></b><small>Skilled workforce</small></div>
+    <div class="stat"><b data-count="120">0<span class="plus">+</span></b><small>Fleet &amp; equipment units</small></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about section" id="about">
+  <div class="wrap about-inner">
+    <div class="about-art reveal">
+      <div class="about-media">
+        <span class="media-tag">SITE 04 — EGAILA</span>
+        <div class="media-frame"></div>
+        <img src="https://images.pexels.com/photos/5505125/pexels-photo-5505125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Baitul Jameeah construction crane on an active building site">
+      </div>
+    </div>
+
+    <div class="about-copy reveal">
+      <p class="eyebrow">About Baitul Jameeah</p>
+      <h2>One Partner, Every Discipline of the Build</h2>
+      <p>Baitul Jameeah is a Kuwait-based general trading, engineering and contracting house. We combine in-house design consultancy with our own fleet, materials network and workforce — so clients deal with one accountable partner from concept to handover, not six subcontractors.</p>
+      <p>Every engagement runs on the same disciplines: precise engineering, disciplined site execution, and supply chains we control end to end.</p>
+      <ul class="about-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Licensed engineering &amp; consultancy</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Owned equipment fleet</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Direct material sourcing</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Trained, deployable manpower</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What We Do</p>
+      <h2>Six Disciplines, One Contractor</h2>
+      <p>From the first drawing to the last vehicle on site — every service line is delivered and managed in-house.</p>
+    </div>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-media"><img src="https://images.pexels.com/photos/3862135/pexels-photo-3862135.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Engineers reviewing a blueprint"></div>
+      <span class="service-num">01</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M8 40L24 8L40 40" stroke-linejoin="round"/><path d="M18 40L24 20L30 40"/><circle cx="24" cy="14" r="2.6"/>
+      </svg>
+      <h3>Engineering Consulting</h3>
+      <p>Structural, MEP and civil consultancy — feasibility, design and drawing review handled by our licensed engineers.</p>
+      <a href="#contact" class="service-link">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-media"><img src="https://images.pexels.com/photos/5505125/pexels-photo-5505125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Construction crane on an active building site"></div>
+      <span class="service-num">02</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="8" y="20" width="32" height="20" stroke-linejoin="round"/><path d="M8 20L24 8L40 20"/><rect x="20" y="28" width="8" height="12"/>
+      </svg>
+      <h3>Construction Services</h3>
+      <p>Full contracting — civil works, fit-out and turnkey delivery managed by our own site teams from groundbreak to handover.</p>
+      <a href="#contact" class="service-link">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-media"><img src="https://images.pexels.com/photos/1188532/pexels-photo-1188532.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Aerial view of heavy construction equipment"></div>
+      <span class="service-num">03</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="6" y="26" width="20" height="10" rx="1"/><path d="M26 26h8l6 8v2H26z"/><circle cx="14" cy="38" r="3"/><circle cx="34" cy="38" r="3"/>
+      </svg>
+      <h3>Equipment Rental &amp; Maintenance</h3>
+      <p>Cranes, excavators and heavy machinery — available for rent with a dedicated in-house maintenance crew.</p>
+      <a href="#contact" class="service-link">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-media"><img src="https://images.pexels.com/photos/11581108/pexels-photo-11581108.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Workers on a steel construction frame"></div>
+      <span class="service-num">04</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M8 16l16-8 16 8-16 8-16-8z" stroke-linejoin="round"/><path d="M8 16v16l16 8 16-8V16"/><path d="M24 24v16"/>
+      </svg>
+      <h3>Material Supply &amp; Trading</h3>
+      <p>Steel, cement, aggregates and finishing materials — sourced and delivered directly through our own trading network.</p>
+      <a href="#contact" class="service-link">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-media"><img src="https://images.pexels.com/photos/5298215/pexels-photo-5298215.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Construction workers collaborating on site"></div>
+      <span class="service-num">05</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="17" cy="14" r="5"/><circle cx="33" cy="14" r="5"/><path d="M6 38c0-7 5-12 11-12s11 5 11 12"/><path d="M22 38c0-7 5-12 11-12s11 5 11 12"/>
+      </svg>
+      <h3>Manpower Recruitment Services</h3>
+      <p>Skilled and semi-skilled labour supply, screened, trained and deployed to match your project's schedule.</p>
+      <a href="#contact" class="service-link">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-media"><img src="https://images.pexels.com/photos/16370872/pexels-photo-16370872.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Modern glass office building"></div>
+      <span class="service-num">06</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M6 30l4-10h24l4 10" stroke-linejoin="round"/><rect x="6" y="30" width="36" height="8" rx="1"/><circle cx="14" cy="40" r="3"/><circle cx="34" cy="40" r="3"/><path d="M16 20V12h10v8"/>
+      </svg>
+      <h3>Real Estate &amp; Vehicle Rental</h3>
+      <p>Commercial &amp; residential property leasing alongside a managed fleet of vehicles for short and long-term rental.</p>
+      <a href="#contact" class="service-link">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="color:#5C7BDB">How We Work</p>
+      <h2 style="color:#fff">From Brief to Handover</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal"><div class="pnum">01</div><h4>Consult</h4><p>We scope, survey and price against your engineering brief.</p></div>
+      <div class="process-step reveal"><div class="pnum">02</div><h4>Design</h4><p>Drawings, structural checks and material take-offs are finalised.</p></div>
+      <div class="process-step reveal"><div class="pnum">03</div><h4>Build</h4><p>Our crews, fleet and materials mobilise to site on schedule.</p></div>
+      <div class="process-step reveal"><div class="pnum">04</div><h4>Deliver</h4><p>Handover, snagging and after-service support close the loop.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="projects section" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Selected Work</p>
+      <h2>Projects Across Kuwait</h2>
+      <p>A cross-section of the engineering, contracting and supply work we deliver for public and private clients.</p>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-plate reveal">
+        <img src="https://images.pexels.com/photos/20847810/pexels-photo-20847810.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Construction crane over a city skyline at sunset">
+        <div class="project-overlay"><small>Construction</small><h4>Egaila Commercial Tower</h4></div>
+      </div>
+
+      <div class="project-plate reveal">
+        <img src="https://images.pexels.com/photos/5582585/pexels-photo-5582585.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Architectural blueprints and drafting tools flat-laid on a desk">
+        <div class="project-overlay"><small>Engineering</small><h4>Al Rai Logistics Hub — MEP Design</h4></div>
+      </div>
+
+      <div class="project-plate reveal">
+        <img src="https://images.pexels.com/photos/1188532/pexels-photo-1188532.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Aerial view of heavy equipment on a construction site">
+        <div class="project-overlay"><small>Equipment</small><h4>Fleet Deployment — Jahra Highway</h4></div>
+      </div>
+
+      <div class="project-plate reveal">
+        <img src="https://images.pexels.com/photos/11581108/pexels-photo-11581108.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Workers on a steel reinforcement structure">
+        <div class="project-overlay"><small>Material Supply</small><h4>Steel &amp; Rebar Warehousing</h4></div>
+      </div>
+
+      <div class="project-plate reveal">
+        <img src="https://images.pexels.com/photos/5298215/pexels-photo-5298215.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Team of construction workers collaborating on site">
+        <div class="project-overlay"><small>Manpower</small><h4>Workforce Deployment — Sabhan</h4></div>
+      </div>
+
+      <div class="project-plate reveal">
+        <img src="https://images.pexels.com/photos/31268433/pexels-photo-31268433.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="City skyline with construction cranes among modern towers">
+        <div class="project-overlay"><small>Real Estate</small><h4>Salmiya Mixed-Use Development</h4></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-banner">
+  <div class="wrap cta-banner-inner">
+    <h3>Have a site, a spec, or just an idea? Let's scope it together.</h3>
+    <a href="#contact" class="btn btn-ghost">Start a Conversation <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact section" id="contact">
+  <div class="hero-grid" style="opacity:0.5"></div>
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom:38px;">
+        <p class="eyebrow">Get In Touch</p>
+        <h2>Tell Us About Your Project</h2>
+        <p>Share a few details and our engineering team will come back to you with next steps.</p>
+      </div>
+
+      <form id="contactForm">
+        <div class="field-row">
+          <div class="field"><label for="cName">Full name</label><input id="cName" type="text" required placeholder="Your name"></div>
+          <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel" required placeholder="+965 ..."></div>
+        </div>
+        <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" required placeholder="you@company.com"></div>
+        <div class="field">
+          <label for="cService">Service needed</label>
+          <select id="cService">
+            <option>Engineering Consulting</option>
+            <option>Construction Services</option>
+            <option>Equipment Rental &amp; Maintenance</option>
+            <option>Material Supply &amp; Trading</option>
+            <option>Manpower Recruitment Services</option>
+            <option>Real Estate &amp; Vehicle Rental</option>
+          </select>
+        </div>
+        <div class="field"><label for="cMsg">Project details</label><textarea id="cMsg" rows="4" required placeholder="Tell us about the site, scope or timeline..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Send Enquiry <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+    </div>
+
+    <div class="reveal">
+      <div class="info-cards">
+        <div class="info-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <div><small>Head Office</small><p>Awtad Tower, Office No. 4, Floor 7, Egaila, Kuwait</p></div>
+        </div>
+        <div class="info-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+          <div><small>Phone</small><p>+965 6592 1218 &nbsp;·&nbsp; +965 9876 2798</p></div>
+        </div>
+        <div class="info-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7L22 6"/></svg>
+          <div><small>Email</small><p>info@baitulkw.com</p></div>
+        </div>
+        <div class="info-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div><small>Office Hours</small><p>Sat – Thu, 8:00 AM – 5:00 PM</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img class="logo-lockup" src="baitul_logo.png" alt="Baitul Jameeah — General Trading &amp; Contracting Co.">
+        </div>
+        <p>Engineering, contracting and trade — delivered by one accountable team, from first drawing to final handover.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><circle cx="7" cy="7" r="1"/><path d="M11 17v-4a2 2 0 0 1 4 0v4"/><line x1="15" y1="10" x2="15" y2="17"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Engineering Consulting</a></li>
+          <li><a href="#services">Construction Services</a></li>
+          <li><a href="#services">Equipment Rental</a></li>
+          <li><a href="#services">Material Supply</a></li>
+          <li><a href="#services">Manpower Recruitment</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#">Awtad Tower, Egaila, Kuwait</a></li>
+          <li><a href="#">+965 6592 1218</a></li>
+          <li><a href="#">+965 9876 2798</a></li>
+          <li><a href="#">info@baitulkw.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Baitul Jameeah. All rights reserved.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  burger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // hero reel tabs
+  document.querySelectorAll('.reel-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.reel-tab').forEach(t => t.classList.remove('is-active'));
+      document.querySelectorAll('.reel-scene').forEach(s => s.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      document.querySelector(`.reel-scene[data-scene="${tab.dataset.scene}"]`).classList.add('is-active');
+    });
+  });
+
+  // scroll-spy nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 130;
+      if (window.scrollY >= top) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // stat count-up
+  const stats = document.querySelectorAll('.stat b[data-count]');
+  const statIO = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffixEl = el.querySelector('.plus');
+      let cur = 0;
+      const step = Math.max(1, Math.round(target / 60));
+      const tick = () => {
+        cur = Math.min(target, cur + step);
+        el.childNodes[0].nodeValue = cur;
+        if (cur < target) requestAnimationFrame(tick);
+      };
+      el.childNodes[0].nodeValue = 0;
+      requestAnimationFrame(tick);
+      statIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  stats.forEach(s => statIO.observe(s));
+
+  // contact form (front-end only)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const note = document.getElementById('formNote');
+    note.textContent = 'Thanks — your enquiry has been noted. Our team will contact you shortly.';
+    note.classList.add('ok');
+    this.reset();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
